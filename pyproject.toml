@@ -1,0 +1,36 @@
+[project]
+name = "egb-swap-spreads"
+version = "1.0.0"
+description = "Euro government bonds against swaps: swap spreads for Germany, France, Italy and Spain, Bund futures invoice spreads, funded asset swap carry in repo and TRS, and the collateral regime, with a Streamlit dashboard."
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "numpy>=2.5.4",
+    "openpyxl>=3.1.5",
+    "pandas>=3.0.6",
+    "plotly>=7.1.0",
+    "python-dateutil>=2.9.0.post0",
+    "requests>=2.34.2",
+    "streamlit>=1.66.0",
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=9.1.1",
+    "ruff>=0.17.7",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+
+[tool.ruff]
+line-length = 120
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "SIM"]
+
+[tool.ruff.lint.per-file-ignores]
+"dashboard/theme.py" = ["E501"]  # CSS block
+
