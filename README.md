@@ -51,6 +51,8 @@ app.py                 Streamlit entry point
 
 ## Dashboard
 
+Link: https://egbswapspreads.streamlit.app/
+
 ```bash
 uv run streamlit run app.py
 ```
